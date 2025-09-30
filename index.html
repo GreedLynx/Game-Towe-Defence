@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower Defense</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="ui" style="display: none;">
+            <div class="stat">Wave: <span id="waveCount">1</span></div>
+            <div class="stat">Score: <span id="score">0</span></div>
+            <div class="stat">Money: $<span id="money">100</span></div>
+            <div class="stat">Lives: <span id="lives">10</span></div>
+        </div>
+        <div id="towerMenu" style="display: none;">
+            <button class="tower-btn" data-type="basic" data-cost="50">Basic<br>$50</button>
+            <button class="tower-btn" data-type="rapid" data-cost="80">Rapid<br>$80</button>
+            <button class="tower-btn" data-type="splash" data-cost="120">Splash<br>$120</button>
+        </div>
+        <div id="upgradeMenu" style="display: none;">
+            <h3>Upgrade Tower</h3>
+            <div id="upgradeOptions"></div>
+        </div>
+
+        <div id="gameMenu" class="overlay-menu">
+            <h1 style="font-size: 36px; margin-bottom: 10px;">TOWER DEFENSE</h1>
+            <p style="margin-bottom: 30px; color: #ccc;">Defend your base from enemy waves!</p>
+            <button id="startButton" class="menu-btn">START GAME</button>
+            <button id="settingsButton" class="menu-btn">SETTINGS</button>
+            <button id="creditsButton" class="menu-btn">CREDITS</button>
+            <button id="exitButton" class="menu-btn">EXIT</button>
+        </div>
+        <div id="pauseScreen" class="overlay-menu" style="display: none;">
+            <h1>GAME PAUSED</h1>
+            <div id="pauseStats" style="margin: 20px 0; color: #ccc;">
+                <p>Wave: <span id="pauseWave">0</span></p>
+                <p>Score: <span id="pauseScore">0</span></p>
+                <p>Money: $<span id="pauseMoney">0</span></p>
+            </div>
+            <button id="resumeButton" class="menu-btn">RESUME</button>
+            <button id="pauseSettingsButton" class="menu-btn">SETTINGS</button>
+            <button id="pauseRestartButton" class="menu-btn" style="background: #cc8400;">RESTART</button>
+            <button id="pauseToMenuButton" class="menu-btn">MAIN MENU</button>
+        </div>
+        <div id="settingsScreen" class="overlay-menu" style="display: none;" data-from="menu">
+            <h1>SETTINGS</h1>
+            <div class="setting-option">
+                <label for="soundToggle">Sound FX & Music:</label>
+                <input type="checkbox" id="soundToggle" checked>
+            </div>
+            <div class="setting-option">
+                <label for="volumeSlider">Volume:</label>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.5">
+            </div>
+            <button id="settingsBackButton" class="menu-btn">BACK</button>
+        </div>
+        <div id="creditsScreen" class="overlay-menu" style="display: none;">
+            <h1>CREDITS</h1>
+            <p style="margin-bottom: 10px; color: #ccc;">Game developed using HTML5 Canvas</p>
+            <button id="creditsBackButton" class="menu-btn">BACK</button>
+        </div>
+        <div id="gameOverScreen" class="overlay-menu" style="display: none;">
+            <h1>Game Over!</h1>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <p>High Score: <span id="highScore">0</span></p>
+            <button id="gameOverRestartButton" class="menu-btn" style="background: #cc0000;">Play Again</button>
+            <button id="gameOverToMenuButton" class="menu-btn" style="background: #444;">MAIN MENU</button>
+        </div>
+
+        <div class="controls-hint">Controls: Click to place towers, right-click to upgrade. ESC to Pause.</div>
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="Audio/game-gaming-minecraft-background-music-370830.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="game.js" defer></script>
+</body>
+
+</html>

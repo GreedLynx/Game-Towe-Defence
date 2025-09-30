@@ -1,0 +1,208 @@
+/* =================================
+   VARIABLES & SETUP DASAR
+   ================================= */
+:root {
+    --primary-color: #ff9900;
+    --primary-accent: #ff6600;
+    --secondary-color: #00ff00;
+    --info-color: #0099ff;
+    --danger-color: #ff0000;
+    --text-color: #fff;
+    --text-muted: #999;
+    --bg-dark: #000;
+    --bg-medium: #111;
+    --bg-component: #333;
+    --bg-component-light: #444;
+    --border-color: #666;
+
+    --font-main: 'Arial', sans-serif;
+    --radius-small: 8px;
+    --radius-medium: 10px;
+    --radius-large: 20px;
+    --transition-speed: 0.3s;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-dark);
+    color: var(--text-color);
+    overflow: hidden;
+    touch-action: none;
+}
+
+
+/* =================================
+   LAYOUT & CONTAINER GAME
+   ================================= */
+#gameContainer {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#gameCanvas {
+    background: var(--bg-medium);
+    display: block;
+}
+
+
+/* =================================
+   UI & MENU DALAM GAME
+   ================================= */
+#ui {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: var(--radius-small);
+    border: 2px solid var(--secondary-color);
+    z-index: 90;
+}
+
+.stat {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+#towerMenu {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: var(--radius-small);
+    border: 2px solid var(--primary-color);
+    z-index: 90;
+}
+
+#upgradeMenu {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px;
+    border-radius: var(--radius-small);
+    border: 2px solid var(--info-color);
+    display: none;
+    z-index: 90;
+}
+
+
+/* =================================
+   MENU OVERLAY UTAMA
+   ================================= */
+.overlay-menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 40px;
+    border-radius: var(--radius-large);
+    border: 4px solid var(--primary-accent);
+    text-align: center;
+    z-index: 101;
+    min-width: 300px;
+    box-shadow: 0 0 30px rgba(255, 102, 0, 0.3);
+}
+
+#settingsScreen,
+#creditsScreen {
+    border-color: var(--secondary-color);
+}
+
+#gameOverScreen {
+    border-color: var(--danger-color);
+}
+
+
+/* =================================
+   TOMBOL-TOMBOL
+   ================================= */
+.tower-btn {
+    width: 60px;
+    height: 60px;
+    background: var(--bg-component);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-small);
+    color: var(--text-color);
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+.tower-btn:hover {
+    transform: scale(1.05);
+    border-color: var(--secondary-color);
+}
+
+.upgrade-btn {
+    background: var(--bg-component-light);
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+    padding: 8px 12px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease;
+}
+
+.upgrade-btn:hover {
+    background-color: #555;
+}
+
+.menu-btn {
+    display: block;
+    width: 200px;
+    background: linear-gradient(45deg, var(--primary-accent), var(--primary-color));
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    color: var(--text-color);
+    border-radius: var(--radius-medium);
+    cursor: pointer;
+    margin: 15px auto;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background var(--transition-speed) ease;
+}
+
+.menu-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(255, 102, 0, 0.4);
+    background: linear-gradient(45deg, var(--primary-color), #ffcc00);
+}
+
+
+/* =================================
+    //ELEMEN LAIN-LAIN
+    ================================= */
+.setting-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.controls-hint {
+    position: absolute;
+    bottom: 80px;
+    left: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    z-index: 90;
+}
